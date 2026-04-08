@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Cartões de Visita - App</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📇 Gerador de Cartões de Visita</h1>
+            <p>Cria o teu cartão de visita personalizado em segundos</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="form-section">
+                <div class="form-group">
+                    <label for="name">Nome Completo (Texto Grande)</label>
+                    <input type="text" id="name" placeholder="Ex: João Silva">
+                </div>
+                
+                <div class="form-group">
+                    <label for="subtitle">Cargo/Profissão (Texto Pequeno)</label>
+                    <input type="text" id="subtitle" placeholder="Ex: Designer Gráfico">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Ex: joao@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="website">Website</label>
+                    <input type="url" id="website" placeholder="Ex: www.joaosilva.pt">
+                </div>
+                
+                <div class="form-group">
+                    <label>Cor Principal</label>
+                    <div class="color-picker" id="colorPicker">
+                        <div class="color-option" style="background: #4facfe;" data-color="#4facfe"></div>
+                        <div class="color-option" style="background: #00f2fe;" data-color="#00f2fe"></div>
+                        <div class="color-option" style="background: #43e97b;" data-color="#43e97b"></div>
+                        <div class="color-option" style="background: #f9d423;" data-color="#f9d423"></div>
+                        <div class="color-option" style="background: #ff6b6b;" data-color="#ff6b6b"></div>
+                        <div class="color-option" style="background: #6c5ce7;" data-color="#6c5ce7"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Escolher Template</label>
+                    <div class="template-grid">
+                        <div class="template-card selected" data-template="1">
+                            <div class="template-preview" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                                <div>
+                                    <h3>João Silva</h3>
+                                    <p>Designer</p>
+                                    <p>contacto@email.com</p>
+                                </div>
+                            </div>
+                            <div class="template-label">Template 1</div>
+                        </div>
+                        
+                        <div class="template-card" data-template="2">
+                            <div class="template-preview" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                                <div style="text-align: right;">
+                                    <h3>Maria Oliveira</h3>
+                                    <p>Developer</p>
+                                    <p>maria@dev.pt</p>
+                                </div>
+                            </div>
+                            <div class="template-label">Template 2</div>
+                        </div>
+                        
+                        <div class="template-card" data-template="3">
+                            <div class="template-preview" style="background: linear-gradient(135deg, #ff6b6b, #feca57);">
+                                <div>
+                                    <h3>Carlos Pereira</h3>
+                                    <p>Manager</p>
+                                    <p>carlos@empresa.pt</p>
+                                </div>
+                            </div>
+                            <div class="template-label">Template 3</div>
+                        </div>
+                        
+                        <div class="template-card" data-template="4">
+                            <div class="template-preview" style="background: linear-gradient(135deg, #6c5ce7, #a29bfe);">
+                                <div style="text-align: center;">
+                                    <h3>Ana Costa</h3>
+                                    <p>Marketing</p>
+                                    <p>ana@marketing.pt</p>
+                                </div>
+                            </div>
+                            <div class="template-label">Template 4</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Fazer Upload da Imagem</label>
+                    <div class="image-upload" id="imageUpload">
+                        <p>📁 Clica para fazer upload da tua imagem</p>
+                        <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+                
+                <button id="generateBtn">Gerar Cartão</button>
+            </div>
+            
+            <div class="preview-section">
+                <h2 style="text-align: center; margin-bottom: 20px;">Pré-visualização</h2>
+                <div class="business-card" id="businessCard">
+                    <div class="card-front" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                        <h2 id="previewName">Nome Completo</h2>
+                        <p class="subtitle" id="previewSubtitle">Cargo/Profissão</p>
+                        <div class="details">
+                            <div class="detail"><strong>📧</strong> <span id="previewEmail">email@exemplo.com</span></div>
+                            <div class="detail"><strong>🌐</strong> <span id="previewWebsite">www.website.pt</span></div>
+                        </div>
+                    </div>
+                    <div class="card-back" style="background: linear-gradient(135deg, #00f2fe, #4facfe);">
+                        <div class="back-logo">
+                            <img id="previewImage" src="" alt="Logo" style="display: none;">
+                        </div>
+                        <h3 class="back-title" id="previewBackName">Nome Completo</h3>
+                        <div class="back-details">
+                            <div class="detail"><strong>📧</strong> email@exemplo.com</div>
+                            <div class="detail"><strong>🌐</strong> www.website.pt</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="download-btn" id="downloadBtn" style="display: none;">📥 Baixar Cartão</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
