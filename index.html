@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Cartões de Visita</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: flex;
+            padding: 30px;
+            gap: 30px;
+        }
+        
+        .form-section {
+            flex: 1;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .preview-section {
+            flex: 1;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4facfe;
+        }
+        
+        .color-picker {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: transform 0.2s;
+        }
+        
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+        
+        .color-option.selected {
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px white, 0 0 0 6px #4facfe;
+        }
+        
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .template-card {
+            border: 3px solid transparent;
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .template-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .template-card.selected {
+            border-color: #4facfe;
+            background: #f0f8ff;
+        }
+        
+        .template-preview {
+            width: 100%;
+            height: 120px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ddd, #ccc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 0.9em;
+        }
+        
+        .template-label {
+            text-align: center;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 14px rgba(0,0,0,0.2);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .business-card {
+            width: 350px;
+            height: 200px;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .card-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            padding: 30px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .card-front h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .card-front .subtitle {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .card-front .details {
+            margin-top: auto;
+        }
+        
+        .card-front .detail {
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+        
+        .card-front .detail strong {
+            font-weight: 600;
+        }
+        
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            padding: 30px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transform: rotateY(180deg);
+        }
+        
+        .back-logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .back-logo img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .back-title {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .back-details {
+            text-align: center;
+        }
+        
+        .back-details .detail {
+            margin-bottom: 10px;
+            font-size: 0.9em;
+        }
+        
+        .image-upload {
+            border: 2px dashed #4facfe;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .image-upload:hover {
+            background: #f0f8ff;
+            border-color: #00f2fe;
+        }
+        
+        .image-upload img {
+            max-width: 100%;
+            max-height: 150px;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+        
+        .image-upload p {
+            color: #666;
+            margin-top: 10px;
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            margin-top: 20px;
+        }
+        
+        .download-btn:hover {
+            box-shadow: 0 7px 14px rgba(76, 233, 123, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .business-card {
+                width: 280px;
+                height: 160px;
+            }
+            
+            .template-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📇 Gerador de Cartões de Visita</h1>
+            <p>Cria o teu cartão de visita personalizado em segundos</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="form-section">
+                <div class="form-group">
+                    <label for="name">Nome Completo (Texto Grande)</label>
+                    <input type="text" id="name" placeholder="Ex: João Silva">
+                </div>
+                
+                <div class="form-group">
+                    <label for="subtitle">Cargo/Profissão (Texto Pequeno)</label>
+                    <input type="text" id="subtitle" placeholder="Ex: Designer Gráfico">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Ex: joao@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="website">Website</label>
+                    <input type="url" id="website" placeholder="Ex: www.joaosilva.pt">
+                </div>
+                
+                <div class="form-group">
+                    <label>Cor Principal</label>
+                    <div class="color-picker" id="colorPicker">
+                        <div class="color-option" style="background: #4facfe;" data-color="#4facfe"></div>
+                        <div class="color-option" style="background: #00f2fe;" data-color="#00f2fe"></div>
+                        <div class="color-option" style="background: #43e97b;" data-color="#43e97b"></div>
+                        <div class="color-option" style="background: #f9d423;" data-color="#f9d423"></div>
+                        <div class="color-option" style="background: #ff6b6b;" data-color="#ff6b6b"></div>
+                        <div class="color-option" style="background: #6c5ce7;" data-color="#6c5ce7"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Escolher Template</label>
+                    <div class="template-grid">
+                        <div class="template-card selected" data-template="1">
+                            <div class="template-preview" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                                <div>
+                                    <h3>João Silva</h3>
+                                    <p>Designer</p>
+                                    <p>contacto@email.com</p>
+                                </div>
+                            </div>
+                            <div class="template-label">Template 1</div>
+                        </div>
+                        
+                        <div class="template-card" data-template="2">
+                            <div class="template-preview" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                                <div style="text-align: right;">
+                                    <h3>Maria Oliveira</h3>
+                                    <p>Developer</p>
+                                    <p>maria@dev.pt</p>
+                                </div>
+                            </div>
+                            <div class="template-label">Template 2</div>
+                        </div>
+                        
+                        <div class="template-card" data-template="3">
+                            <div class="template-preview" style="background: linear-gradient(135deg, #ff6b6b, #feca57);">
+                                <div>
+                                    <h3>Carlos Pereira</h3>
+                                    <p>Manager</p>
+                                    <p>carlos@empresa.pt</p>
+                                </div>
+                            </div>
+                            <div class="template-label">Template 3</div>
+                        </div>
+                        
+                        <div class="template-card" data-template="4">
+                            <div class="template-preview" style="background: linear-gradient(135deg, #6c5ce7, #a29bfe);">
+                                <div style="text-align: center;">
+                                    <h3>Ana Costa</h3>
+                                    <p>Marketing</p>
+                                    <p>ana@marketing.pt</p>
+                                </div>
+                            </div>
+                            <div class="template-label">Template 4</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Fazer Upload da Imagem</label>
+                    <div class="image-upload" id="imageUpload">
+                        <p>📁 Clica para fazer upload da tua imagem</p>
+                        <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+                
+                <button id="generateBtn">Gerar Cartão</button>
+            </div>
+            
+            <div class="preview-section">
+                <h2 style="text-align: center; margin-bottom: 20px;">Pré-visualização</h2>
+                <div class="business-card" id="businessCard">
+                    <div class="card-front" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                        <h2 id="previewName">Nome Completo</h2>
+                        <p class="subtitle" id="previewSubtitle">Cargo/Profissão</p>
+                        <div class="details">
+                            <div class="detail"><strong>📧</strong> <span id="previewEmail">email@exemplo.com</span></div>
+                            <div class="detail"><strong>🌐</strong> <span id="previewWebsite">www.website.pt</span></div>
+                        </div>
+                    </div>
+                    <div class="card-back" style="background: linear-gradient(135deg, #00f2fe, #4facfe);">
+                        <div class="back-logo">
+                            <img id="previewImage" src="" alt="Logo" style="display: none;">
+                        </div>
+                        <h3 class="back-title" id="previewBackName">Nome Completo</h3>
+                        <div class="back-details">
+                            <div class="detail"><strong>📧</strong> email@exemplo.com</div>
+                            <div class="detail"><strong>🌐</strong> www.website.pt</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="download-btn" id="downloadBtn" style="display: none;">📥 Baixar Cartão</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // State
+        let selectedColor = '#4facfe';
+        let selectedTemplate = 1;
+        let uploadedImage = null;
+        
+        // DOM Elements
+        const colorOptions = document.querySelectorAll('.color-option');
+        const templateCards = document.querySelectorAll('.template-card');
+        const colorPicker = document.getElementById('colorPicker');
+        const imageUpload = document.getElementById('imageUpload');
+        const imageInput = document.getElementById('imageInput');
+        const generateBtn = document.getElementById('generateBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const businessCard = document.getElementById('businessCard');
+        const previewName = document.getElementById('previewName');
+        const previewSubtitle = document.getElementById('previewSubtitle');
+        const previewEmail = document.getElementById('previewEmail');
+        const previewWebsite = document.getElementById('previewWebsite');
+        const previewBackName = document.getElementById('previewBackName');
+        const previewImage = document.getElementById('previewImage');
+        
+        // Color picker
+        colorOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                colorOptions.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+                selectedColor = option.dataset.color;
+            });
+        });
+        
+        // Template selection
+        templateCards.forEach(card => {
+            card.addEventListener('click', () => {
+                templateCards.forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                selectedTemplate = parseInt(card.dataset.template);
+            });
+        });
+        
+        // Image upload
+        imageUpload.addEventListener('click', () => {
+            imageInput.click();
+        });
+        
+        imageInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    uploadedImage = event.target.result;
+                    previewImage.src = uploadedImage;
+                    previewImage.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // Generate card
+        generateBtn.addEventListener('click', () => {
+            const name = document.getElementById('name').value || 'Nome Completo';
+            const subtitle = document.getElementById('subtitle').value || 'Cargo/Profissão';
+            const email = document.getElementById('email').value || 'email@exemplo.com';
+            const website = document.getElementById('website').value || 'www.website.pt';
+            
+            // Update preview
+            previewName.textContent = name;
+            previewSubtitle.textContent = subtitle;
+            previewEmail.textContent = email;
+            previewWebsite.textContent = website;
+            previewBackName.textContent = name;
+            
+            // Update colors based on template
+            updateTemplateColors();
+            
+            // Show download button
+            downloadBtn.style.display = 'block';
+        });
+        
+        // Update template colors
+        function updateTemplateColors() {
+            const frontCard = businessCard.querySelector('.card-front');
+            const backCard = businessCard.querySelector('.card-back');
+            
+            switch(selectedTemplate) {
+                case 1:
+                    frontCard.style.background = `linear-gradient(135deg, ${selectedColor}, ${getSecondaryColor(selectedColor)})`;
+                    backCard.style.background = `linear-gradient(135deg, ${getSecondaryColor(selectedColor)}, ${selectedColor})`;
+                    break;
+                case 2:
+                    frontCard.style.background = `linear-gradient(135deg, ${getSecondaryColor(selectedColor)}, ${selectedColor})`;
+                    backCard.style.background = `linear-gradient(135deg, ${selectedColor}, ${getSecondaryColor(selectedColor)})`;
+                    break;
+                case 3:
+                    frontCard.style.background = `linear-gradient(135deg, ${selectedColor}, #feca57)`;
+                    backCard.style.background = `linear-gradient(135deg, #feca57, ${selectedColor})`;
+                    break;
+                case 4:
+                    frontCard.style.background = `linear-gradient(135deg, ${selectedColor}, #a29bfe)`;
+                    backCard.style.background = `linear-gradient(135deg, #a29bfe, ${selectedColor})`;
+                    break;
+            }
+        }
+        
+        // Helper to get secondary color
+        function getSecondaryColor(primary) {
+            const colors = {
+                '#4facfe': '#00f2fe',
+                '#00f2fe': '#4facfe',
+                '#43e97b': '#38f9d7',
+                '#38f9d7': '#43e97b',
+                '#f9d423': '#ffd700',
+                '#ffd700': '#f9d423',
+                '#ff6b6b': '#ff8a80',
+                '#ff8a80': '#ff6b6b',
+                '#6c5ce7': '#a29bfe',
+                '#a29bfe': '#6c5ce7'
+            };
+            return colors[primary] || primary;
+        }
+        
+        // Download card
+        downloadBtn.addEventListener('click', () => {
+            const card = document.getElementById('businessCard');
+            html2canvas(card, {
+                scale: 2,
+                backgroundColor: null,
+                logging: false,
+                useCORS: true
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'cartao-visita.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        });
+        
+        // Load html2canvas library
+        const script = document.createElement('script');
+        script.src = 'https://html2canvas.hertzen.com/dist/html2canvas.min.js';
+        script.onload = () => {
+            console.log('html2canvas carregado');
+        };
+        document.head.appendChild(script);
+    </script>
+</body>
+</html>
