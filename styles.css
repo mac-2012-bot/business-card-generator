@@ -190,6 +190,7 @@ button:active {
     overflow: hidden;
     margin: 0 auto;
     box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transform-style: preserve-3d;
 }
 
 .card-front {
@@ -238,6 +239,7 @@ button:active {
     flex-direction: column;
     justify-content: center;
     transform: rotateY(180deg);
+    backface-visibility: hidden;
 }
 
 .back-logo {

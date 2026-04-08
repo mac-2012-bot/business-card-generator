@@ -72,6 +72,12 @@ generateBtn.addEventListener('click', () => {
     // Update colors based on template
     updateTemplateColors();
     
+    // Garantir que a frente do cartão está visível
+    const cardFront = businessCard.querySelector('.card-front');
+    const cardBack = businessCard.querySelector('.card-back');
+    cardFront.style.transform = 'rotateY(0deg)';
+    cardBack.style.transform = 'rotateY(180deg)';
+    
     // Show download button
     downloadBtn.style.display = 'block';
 });
